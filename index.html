@@ -1,24 +1,135 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<title>Verify to Silconi</title>
-	<link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Animation Studio</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-	<div class="container">
-		
-		<h1><img src="Pro Captcha.png" alt="Icon" width="20" height="20"> Pro Captcha</h1>
-		<p>Powered by Silconi</p>
-		<form>
-			<div class="captcha-container">
-				<label for="captcha">Enter the words written in the image:</label>
-				<input type="text" id="captcha" name="captcha" class="captcha-input">
-				<div id="captcha-image" class="captcha-image"></div>
-			</div>
-			<button type="submit" class="verify-btn">Verify</button>
-			<button id="next-btn" class="next-btn" style="display: none;">Next</button>
-		</form>
-	</div>
-	<script src="script.js"></script>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1>⛏️ Minecraft Animation Studio</h1>
+            <div class="header-controls">
+                <button id="resetBtn" class="btn btn-secondary">Reset Pose</button>
+                <button id="exportBtn" class="btn btn-primary">Export Animation</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Panel - Pose Controls -->
+            <aside class="left-panel">
+                <h2>Pose Editor</h2>
+                
+                <div class="control-group">
+                    <h3>Head</h3>
+                    <label>
+                        Rotate X: <span id="headXValue">0</span>°
+                        <input type="range" id="headX" min="-90" max="90" value="0" step="1">
+                    </label>
+                    <label>
+                        Rotate Y: <span id="headYValue">0</span>°
+                        <input type="range" id="headY" min="-90" max="90" value="0" step="1">
+                    </label>
+                </div>
+
+                <div class="control-group">
+                    <h3>Body</h3>
+                    <label>
+                        Rotate Y: <span id="bodyYValue">0</span>°
+                        <input type="range" id="bodyY" min="-45" max="45" value="0" step="1">
+                    </label>
+                </div>
+
+                <div class="control-group">
+                    <h3>Right Arm</h3>
+                    <label>
+                        Rotate X: <span id="rightArmXValue">0</span>°
+                        <input type="range" id="rightArmX" min="-180" max="180" value="0" step="1">
+                    </label>
+                    <label>
+                        Rotate Z: <span id="rightArmZValue">0</span>°
+                        <input type="range" id="rightArmZ" min="-90" max="90" value="0" step="1">
+                    </label>
+                </div>
+
+                <div class="control-group">
+                    <h3>Left Arm</h3>
+                    <label>
+                        Rotate X: <span id="leftArmXValue">0</span>°
+                        <input type="range" id="leftArmX" min="-180" max="180" value="0" step="1">
+                    </label>
+                    <label>
+                        Rotate Z: <span id="leftArmZValue">0</span>°
+                        <input type="range" id="leftArmZ" min="-90" max="90" value="0" step="1">
+                    </label>
+                </div>
+
+                <div class="control-group">
+                    <h3>Right Leg</h3>
+                    <label>
+                        Rotate X: <span id="rightLegXValue">0</span>°
+                        <input type="range" id="rightLegX" min="-90" max="90" value="0" step="1">
+                    </label>
+                </div>
+
+                <div class="control-group">
+                    <h3>Left Leg</h3>
+                    <label>
+                        Rotate X: <span id="leftLegXValue">0</span>°
+                        <input type="range" id="leftLegX" min="-90" max="90" value="0" step="1">
+                    </label>
+                </div>
+            </aside>
+
+            <!-- Center - 3D Viewport -->
+            <main class="viewport">
+                <div id="canvas-container"></div>
+                <div class="viewport-info">
+                    <p>🖱️ Left Click + Drag: Rotate | Right Click + Drag: Pan | Scroll: Zoom</p>
+                </div>
+            </main>
+
+            <!-- Right Panel - Animation Timeline -->
+            <aside class="right-panel">
+                <h2>Animation Timeline</h2>
+                
+                <div class="timeline-controls">
+                    <button id="playBtn" class="btn btn-success">▶ Play</button>
+                    <button id="pauseBtn" class="btn btn-warning">⏸ Pause</button>
+                    <button id="stopBtn" class="btn btn-danger">⏹ Stop</button>
+                </div>
+
+                <div class="timeline-info">
+                    <label>
+                        Current Frame: <span id="currentFrame">0</span>
+                    </label>
+                    <label>
+                        FPS: <input type="number" id="fps" value="30" min="1" max="60" style="width: 60px;">
+                    </label>
+                </div>
+
+                <div class="keyframe-controls">
+                    <button id="addKeyframeBtn" class="btn btn-primary">+ Add Keyframe</button>
+                    <button id="clearKeyframesBtn" class="btn btn-secondary">Clear All</button>
+                </div>
+
+                <div class="keyframes-list">
+                    <h3>Keyframes</h3>
+                    <div id="keyframesList"></div>
+                </div>
+
+                <div class="timeline-slider">
+                    <input type="range" id="timelineSlider" min="0" max="100" value="0" step="1">
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
